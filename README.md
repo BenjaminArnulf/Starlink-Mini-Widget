@@ -4,6 +4,10 @@ An unofficial, lightweight iPhone home screen widget for monitoring your Starlin
 
 Created by **Benjamin Arnulf**, developed with ChatGPT.
 
+## Screenshot
+
+![Starlink Mini widget on the iOS Home Screen](screenshot.webp)
+
 ## Features
 
 - Connection status and last update
