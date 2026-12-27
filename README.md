@@ -31,11 +31,12 @@ The ZIP contains the ready-to-import JavaScript and MIT license. No GitHub accou
 ## Installation
 
 1. Install Scriptable from the App Store.
-2. [Download the v1.3 ZIP file](https://raw.githubusercontent.com/BenjaminArnulf/Starlink-Mini-Widget/main/Starlink-Mini-v1.3.zip). In the Files app, open Downloads and tap the ZIP once. Open the automatically created folder.
-3. Import `Starlink-Mini.js` into Scriptable (use the Files share sheet if Scriptable is offered), or copy its contents into a new script named `Starlink Mini`.
-4. Connect your iPhone to the Starlink Mini network (or another local network that can reach the terminal at `192.168.100.1`).
-5. Run the script in Scriptable. Allow local network access if iOS asks.
-6. Add a Scriptable widget to your iPhone Home Screen. Choose the small or medium size, long-press it, select Edit Widget, and choose the Starlink Mini script.
+2. [Download the v1.3 ZIP file](https://raw.githubusercontent.com/BenjaminArnulf/Starlink-Mini-Widget/main/Starlink-Mini-v1.3.zip).
+3. Open the Files app and find the ZIP in Downloads. **Tap to unzip**, then open the new folder.
+4. **Import the JavaScript (.js) file** named `Starlink-Mini.js` into Scriptable (use the Files share sheet if Scriptable is offered), or copy its contents into a new script named `Starlink Mini`.
+5. Connect your iPhone to the Starlink Mini network (or another local network that can reach the terminal at `192.168.100.1`).
+6. Run the script in Scriptable. Allow local network access if iOS asks.
+7. Add a Scriptable widget to your iPhone Home Screen. Choose the small or medium size, long-press it, select Edit Widget, and choose the Starlink Mini script.
 
 ## Refresh interval
 
