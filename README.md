@@ -4,6 +4,12 @@ An unofficial, lightweight iPhone home screen widget for monitoring your Starlin
 
 Created by **Benjamin Arnulf**, developed with ChatGPT.
 
+## Download
+
+**[Download Starlink Mini Widget v1.3 (ZIP)](https://raw.githubusercontent.com/BenjaminArnulf/Starlink-Mini-Widget/main/Starlink-Mini-v1.3.zip)**
+
+The ZIP contains the ready-to-import JavaScript and MIT license. No GitHub account or command-line tools are needed.
+
 ## Screenshot
 
 ![Starlink Mini widget on the iOS Home Screen](screenshot.webp)
@@ -23,8 +29,8 @@ Created by **Benjamin Arnulf**, developed with ChatGPT.
 ## Installation
 
 1. Install Scriptable from the App Store.
-2. Download [Starlink-Mini.js](Starlink-Mini.js) (open the file and select **Raw** or the download button), or use **Code → Download ZIP** on this repository.
-3. In Scriptable, create a new script, paste the JavaScript source, and name it `Starlink Mini`. Alternatively, import the downloaded JS into Scriptable.
+2. [Download the v1.3 ZIP file](https://raw.githubusercontent.com/BenjaminArnulf/Starlink-Mini-Widget/main/Starlink-Mini-v1.3.zip). In the iPhone Files app, tap the downloaded ZIP to unzip it.
+3. Import `Starlink-Mini.js` into Scriptable (use the Files share sheet if Scriptable is offered), or copy its contents into a new script named `Starlink Mini`.
 4. Connect your iPhone to the Starlink Mini network (or another local network that can reach the terminal at `192.168.100.1`).
 5. Run the script in Scriptable. Allow local network access if iOS asks.
 6. Add a Scriptable widget to your iPhone Home Screen. Choose the small or medium size, long-press it, select Edit Widget, and choose the Starlink Mini script.
