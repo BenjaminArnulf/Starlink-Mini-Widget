@@ -1,20 +1,31 @@
-# Starlink Mini Widget for iOS · v1.3
+# Starlink Widget for iOS · v1.4
 
-An unofficial, lightweight iPhone home screen widget for monitoring your Starlink Mini using [Scriptable](https://scriptable.app/).
+An unofficial, lightweight iPhone home screen widget for monitoring your Starlink terminal (developed and tested with Starlink Mini) using [Scriptable](https://scriptable.app/).
 
 Created by **Benjamin Arnulf**, developed with ChatGPT.
 
 ## Download
 
-**[Download Starlink Mini Widget v1.3 (ZIP)](https://raw.githubusercontent.com/BenjaminArnulf/Starlink-Mini-Widget/main/Starlink-Mini-v1.3.zip)**
+**[Download Starlink Widget v1.4 (ZIP)](https://raw.githubusercontent.com/BenjaminArnulf/Starlink-Mini-Widget/main/Starlink-v1.4.zip)**
 
 The ZIP contains the ready-to-import JavaScript and MIT license. No GitHub account, computer or command-line tools are needed.
 
-> **Install entirely on your iPhone or iPad:** iOS has built-in ZIP support. Open the Files app, find the downloaded ZIP in Downloads, and tap it once. iOS automatically creates an unzipped folder next to the archive. Open that folder to find `Starlink-Mini.js`. No extra app is required to unzip. [Apple's official instructions](https://support.apple.com/en-us/102532).
+> **Install entirely on your iPhone or iPad:** iOS has built-in ZIP support. Open the Files app, find the downloaded ZIP in Downloads, and tap it once. iOS automatically creates an unzipped folder next to the archive. Open that folder to find `Starlink.js`. No extra app is required to unzip. [Apple's official instructions](https://support.apple.com/en-us/102532).
+
+## What's new in v1.4
+
+- Default widget title and script renamed to **Starlink**.
+- Replaced the product image with an original transparent dish illustration.
+- Existing refresh and multi-dish settings remain compatible. If upgrading, select the new Starlink script in Edit Widget or replace the contents of your existing script.
+- Developed using Starlink Mini; compatibility with other terminal models has not been verified.
 
 ## Screenshot
 
-![Starlink Mini widget on the iOS Home Screen](screenshot.webp)
+<img src="dish.png" alt="New transparent dish illustration" width="120">
+
+![Previous v1.3 widget on the iOS Home Screen](screenshot.webp)
+
+*Screenshot from v1.3. The v1.4 widget displays STARLINK with a new original dish illustration.*
 
 ## Features
 
@@ -31,12 +42,12 @@ The ZIP contains the ready-to-import JavaScript and MIT license. No GitHub accou
 ## Installation
 
 1. Install Scriptable from the App Store.
-2. [Download the v1.3 ZIP file](https://raw.githubusercontent.com/BenjaminArnulf/Starlink-Mini-Widget/main/Starlink-Mini-v1.3.zip).
+2. [Download the v1.4 ZIP file](https://raw.githubusercontent.com/BenjaminArnulf/Starlink-Mini-Widget/main/Starlink-v1.4.zip).
 3. Open the Files app and find the ZIP in Downloads. **Tap to unzip**, then open the new folder.
-4. **Import the JavaScript (.js) file** named `Starlink-Mini.js` into Scriptable (use the Files share sheet if Scriptable is offered), or copy its contents into a new script named `Starlink Mini`.
-5. Connect your iPhone to the Starlink Mini network (or another local network that can reach the terminal at `192.168.100.1`).
+4. **Import the JavaScript (.js) file** named `Starlink.js` into Scriptable (use the Files share sheet if Scriptable is offered), or copy its contents into a new script named `Starlink`.
+5. Connect your iPhone to the Starlink network (or another local network that can reach the terminal at `192.168.100.1`).
 6. Run the script in Scriptable. Allow local network access if iOS asks.
-7. Add a Scriptable widget to your iPhone Home Screen. Choose the small or medium size, long-press it, select Edit Widget, and choose the Starlink Mini script.
+7. Add a Scriptable widget to your iPhone Home Screen. Choose the small or medium size, long-press it, select Edit Widget, and choose the Starlink script.
 
 ## Refresh interval
 
@@ -46,16 +57,16 @@ These are requested refresh intervals, not guaranteed schedules. iOS may refresh
 
 To preview labeled example telemetry without a terminal, set the widget parameter to `demo`.
 
-## Multiple dishes (new in v1.3)
+## Multiple dishes
 
-No parameter is required for a single dish. Leave Parameter blank to retain the original **STARLINK MINI** label, default address `192.168.100.1` and saved refresh preference (10 minutes if not changed). Existing simple number parameters and `demo` are still supported.
+No parameter is required for a single dish. Leave Parameter blank to use the default **STARLINK** label, default address `192.168.100.1` and saved refresh preference (10 minutes if not changed). Existing simple number parameters and `demo` are still supported.
 
-To monitor multiple terminals, add a separate Scriptable widget instance for each dish, select the same Starlink Mini script, then enter optional semicolon-separated parameters in **Edit Widget → Parameter**:
+To monitor multiple terminals, add a separate Scriptable widget instance for each dish, select the same Starlink script, then enter optional semicolon-separated parameters in **Edit Widget → Parameter**:
 
 | Parameter example | Widget title | Address | Refresh |
 | --- | --- | --- | --- |
-| *(blank)* | STARLINK MINI | 192.168.100.1 | Saved default (10 min initially) |
-| `5` | STARLINK MINI | 192.168.100.1 | 5 min |
+| *(blank)* | STARLINK | 192.168.100.1 | Saved default (10 min initially) |
+| `5` | STARLINK | 192.168.100.1 | 5 min |
 | `name=Home;ip=192.168.100.1;refresh=5` | STARLINK HOME | 192.168.100.1 | 5 min |
 | `name=RV;ip=192.168.101.1;refresh=10` | STARLINK RV | 192.168.101.1 | 10 min |
 
@@ -71,7 +82,7 @@ The widget requests its next refresh using the configured interval; iOS controls
 
 ## License and attribution
 
-Copyright © 2026 Benjamin Arnulf. The source code is available under the [MIT License](LICENSE). The license does not grant rights to embedded third-party product imagery or Starlink/SpaceX trademarks.
+Copyright © 2026 Benjamin Arnulf. The source code is available under the [MIT License](LICENSE). The v1.4 dish illustration is original AI-generated artwork, not an official product image. Third-party trademarks and any third-party imagery in earlier releases are not covered by the license.
 
 ## Disclaimer
 
