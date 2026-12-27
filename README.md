@@ -73,6 +73,10 @@ The widget requests its next refresh using the configured interval; iOS controls
 
 Copyright © 2026 Benjamin Arnulf. The source code is available under the [MIT License](LICENSE). The license does not grant rights to embedded third-party product imagery or Starlink/SpaceX trademarks.
 
-This is an independent, unofficial community project. It is not affiliated with, endorsed by, or supported by Starlink or SpaceX.
+## Disclaimer
+
+This is an independent, unofficial community project published by the author in a personal capacity. It is not affiliated with, endorsed by, or supported by Starlink, SpaceX, Scriptable, Apple, or the author's employer. All third-party names and trademarks belong to their respective owners.
+
+Use this software at your own risk, and only with terminals you own or are authorized to monitor. The software is provided without warranty, as described in the MIT License. It is not intended for safety-critical monitoring.
 
 Feedback and issue reports are welcome.
