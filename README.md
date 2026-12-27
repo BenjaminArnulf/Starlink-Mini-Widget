@@ -8,7 +8,9 @@ Created by **Benjamin Arnulf**, developed with ChatGPT.
 
 **[Download Starlink Mini Widget v1.3 (ZIP)](https://raw.githubusercontent.com/BenjaminArnulf/Starlink-Mini-Widget/main/Starlink-Mini-v1.3.zip)**
 
-The ZIP contains the ready-to-import JavaScript and MIT license. No GitHub account or command-line tools are needed.
+The ZIP contains the ready-to-import JavaScript and MIT license. No GitHub account, computer or command-line tools are needed.
+
+> **Install entirely on your iPhone or iPad:** iOS has built-in ZIP support. Open the Files app, find the downloaded ZIP in Downloads, and tap it once. iOS automatically creates an unzipped folder next to the archive. Open that folder to find `Starlink-Mini.js`. No extra app is required to unzip. [Apple's official instructions](https://support.apple.com/en-us/102532).
 
 ## Screenshot
 
@@ -29,7 +31,7 @@ The ZIP contains the ready-to-import JavaScript and MIT license. No GitHub accou
 ## Installation
 
 1. Install Scriptable from the App Store.
-2. [Download the v1.3 ZIP file](https://raw.githubusercontent.com/BenjaminArnulf/Starlink-Mini-Widget/main/Starlink-Mini-v1.3.zip). In the iPhone Files app, tap the downloaded ZIP to unzip it.
+2. [Download the v1.3 ZIP file](https://raw.githubusercontent.com/BenjaminArnulf/Starlink-Mini-Widget/main/Starlink-Mini-v1.3.zip). In the Files app, open Downloads and tap the ZIP once. Open the automatically created folder.
 3. Import `Starlink-Mini.js` into Scriptable (use the Files share sheet if Scriptable is offered), or copy its contents into a new script named `Starlink Mini`.
 4. Connect your iPhone to the Starlink Mini network (or another local network that can reach the terminal at `192.168.100.1`).
 5. Run the script in Scriptable. Allow local network access if iOS asks.
