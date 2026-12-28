@@ -19,13 +19,11 @@ The ZIP contains the ready-to-import JavaScript and MIT license. No GitHub accou
 - Existing refresh and multi-dish settings remain compatible. If upgrading, select the new Starlink script in Edit Widget or replace the contents of your existing script.
 - Developed using Starlink Mini; compatibility with other terminal models has not been verified.
 
-## Screenshot
+## Widget preview
 
-<img src="dish.png" alt="New transparent dish illustration" width="120">
+<img width="700" alt="Starlink v1.4 widget preview with sample metrics" src="https://github.com/user-attachments/assets/61f5742f-fdda-4f24-87bd-d6715c81a9fb" />
 
-![Previous v1.3 widget on the iOS Home Screen](screenshot.webp)
-
-*Screenshot from v1.3. The v1.4 widget displays STARLINK with a new original dish illustration.*
+*Illustrative connected-state preview with sample data.*
 
 ## Features
 
