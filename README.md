@@ -1,6 +1,6 @@
-# Starlink Widget for iOS · v1.4
+# Starlink Widget for iPhone & Android · v1.4
 
-An unofficial, lightweight iPhone home screen widget for monitoring your Starlink terminal (developed and tested with Starlink Mini) using [Scriptable](https://scriptable.app/).
+An unofficial, lightweight home screen widget for monitoring your Starlink terminal (developed and tested with Starlink Mini). It runs on iPhone and iPad using [Scriptable](https://scriptable.app/); Android compatibility has also been reported by a user, with the Android setup not yet independently verified.
 
 Created by **Benjamin Arnulf**, developed with ChatGPT.
 
@@ -37,7 +37,12 @@ The ZIP contains the ready-to-import JavaScript and MIT license. No GitHub accou
 - Multi-dish support with individual names, network addresses, refresh intervals and last-seen timestamps
 - No Starlink account login, API key, external server or iOS shortcut required
 
-## Installation
+## Compatibility
+
+- **iPhone / iPad (iOS / iPadOS):** Supported through Scriptable; follow the installation steps below.
+- **Android:** Community-reported compatibility. The Android app/runtime and installation steps have not yet been verified by the author. The included script targets Scriptable's APIs, so the iOS installation instructions do not automatically apply to Android.
+
+## Installation (iPhone / iPad)
 
 1. Install Scriptable from the App Store.
 2. [Download the v1.4 ZIP file](https://raw.githubusercontent.com/BenjaminArnulf/Starlink-Mini-Widget/main/Starlink-v1.4.zip).
