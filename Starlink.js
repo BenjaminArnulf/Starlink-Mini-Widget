@@ -1,13 +1,13 @@
 // Starlink Widget for iOS
-// Version 1.4
+// Version 1.5
 // Created by Benjamin Arnulf
 // Developed with ChatGPT
-// Copyright © 2026 Benjamin Arnulf
+// Copyright © 2026–2027 Benjamin Arnulf
 // License: MIT (source code and original documentation; third-party trademarks excluded).
 // Independent personal project; not affiliated with SpaceX, Starlink, Scriptable, Apple, or the author's employer.
 // Embedded dish illustration: original AI-generated artwork, not an official product photograph.
 
-// Starlink | Scriptable widget v1.4
+// Starlink | Scriptable widget v1.5
 // Read-only local telemetry. No account, API key, cloud or Shortcut.
 // Run while connected to the Starlink terminal network; allow Local Network access if requested.
 // Widget parameter "1", "5", "10" or "30" overrides the saved interval in minutes.
@@ -53,7 +53,7 @@ const PARAMETERS=parseParameters(WIDGET_PARAMETER);
 const HOST=PARAMETERS.host;
 const DEMO=PARAMETERS.demo;
 const DISH_TITLE=PARAMETERS.name ? (/^starlink\b/i.test(PARAMETERS.name) ? PARAMETERS.name : "Starlink "+PARAMETERS.name).toUpperCase() : "STARLINK";
-const C = {bg:"#101114",white:"#F4F5F7",muted:"#969CA6",green:"#92E85B",amber:"#FFBD61",red:"#FF706D",line:"#30343B"};
+const C = {bg:"#101114",white:"#F4F5F7",muted:"#969CA6",green:"#92E85B",amber:"#FFBD61",gold:"#F5C451",red:"#FF706D",line:"#30343B"};
 const color = k => new Color(C[k] || k);
 const fm = FileManager.local();
 // Never share a last-seen timestamp between different named/routed terminals.
@@ -85,7 +85,7 @@ function effectiveRefresh(){
 }
 async function chooseRefresh(){
   const menu=new Alert();
-  menu.title="Starlink v1.4";
+  menu.title="Starlink v1.5";
   menu.message="Choose the default refresh interval. iOS controls actual widget update timing. Current default: "+refreshMinutes+" min."
     +(PARAMETERS.refresh!==null?" This widget overrides the default with "+PARAMETERS.refresh+" min. Edit its parameter to change the override.":"");
   for(const n of REFRESH_OPTIONS){
@@ -191,6 +191,17 @@ async function rpc(reqTag,resTag){
   return decodeEnvelope(data.getBytes(),resTag);
 }
 const valid=(n,min=0,max=Infinity)=>typeof n==="number"&&Number.isFinite(n)&&n>=min&&n<=max?n:null;
+function hardwareInfo(f){
+  const info=nested(f,1);
+  const raw=info?get(info,2,2):null;
+  const hardware=raw&&raw.length<=100?String.fromCharCode(...raw).replace(/[^a-zA-Z0-9_.-]/g,""):"";
+  // Identify explicit model names and well-known production/prototype revisions.
+  // Never infer the dish from its IP, subscription name, or router mode.
+  const model=/^(?:rev_)?mini(?:[0-9]|_|$)/i.test(hardware)?"Mini":
+    /^(?:standard(?:[0-9]|_|$)|rev[34]_(?:proto|prod)[0-9]+$)/i.test(hardware)?"Standard":
+    /^rev_hp[0-9]/i.test(hardware)?"High Performance":null;
+  return {hardware,model};
+}
 function parseStatus(f){
   const state=nested(f,2), outage=nested(f,1014);
   if(!state && !nested(f,1) && get(f,1009,5)===null) throw Error("Dish payload not recognized");
@@ -198,11 +209,15 @@ function parseStatus(f){
   const drop=valid(get(f,1003,5)??0,0,1);
   const cause=outage?get(outage,1,0):null;
   const reasons={1:"Booting",2:"Stowed",3:"Thermal issue",4:"No schedule",5:"No satellites",6:"Obstructed",7:"No downlink",8:"No pings",9:"Aligning",10:"Cable test",11:"Sleeping",12:"Moving"};
-  let status="Reachable", tone="amber";
-  if(outage!==null){status=reasons[cause]||"No link";tone="amber";}
-  else if(drop===1){status="No link";tone="red";}
+  let status="Reachable",tone="amber";
+  if(outage!==null){
+    status=reasons[cause]||"No link";
+    tone=[1,2,6,9,10,11,12].includes(cause)?"amber":"red";
+  }else if(drop===1){status="No link";tone="red";}
+  else if(drop!==null && drop>=0.1){status="Degraded";tone="amber";}
   else if(ping!==null){status="Online";tone="green";}
-  return {status,tone,ping,down:valid(get(f,1007,5)??0),up:valid(get(f,1008,5)??0),uptime:state?valid(get(state,1,0)??0):null,power:null,at:Date.now()};
+  return {status,tone,ping,down:valid(get(f,1007,5)??0),up:valid(get(f,1008,5)??0),
+    uptime:state?valid(get(state,1,0)??0):null,power:null,at:Date.now(),...hardwareInfo(f)};
 }
 function parsePower(f){
   const samples=unpackFloats(f,1010), current=valid(get(f,1,0),1);
@@ -216,11 +231,13 @@ function cachedTime(){
 }
 async function snapshot(){
   if(PARAMETERS.invalidHost)return{status:"Invalid IP",tone:"red",at:null,lastSeen:null,invalidHost:true};
-  if(DEMO)return{status:"Online",tone:"green",ping:32,down:18400000,up:2300000,power:26,uptime:7380,at:Date.now(),demo:true};
+  if(DEMO)return{status:"Online",tone:"green",ping:24,down:300000000,up:45000000,power:31,uptime:223200,at:Date.now(),demo:true,model:"Mini"};
   try{
     const [s,h]=await Promise.all([rpc(1004,2004),rpc(1007,2006).catch(e=>{console.log("Power unavailable: "+e);return null;})]);
     const result=parseStatus(s);
-    if(h)try{result.power=parsePower(h);}catch(e){console.log("Power decode: "+e);}
+    if(h){
+      try{result.power=parsePower(h);}catch(e){console.log("Power decode: "+e);}
+    }
     try{fm.writeString(cachePath,JSON.stringify({at:result.at}));}catch(e){}
     return result;
   }catch(e){console.log("Starlink unreachable: "+e);return{status:"Not reachable",tone:"muted",at:null,lastSeen:cachedTime(),error:String(e)};}
@@ -241,7 +258,14 @@ function txt(parent,value,size,weight="regular",tone="white"){
   t.textColor=color(tone);t.lineLimit=1;t.minimumScaleFactor=0.65;return t;
 }
 function glyph(parent,name,tone,size){
-  const img=parent.addImage(SFSymbol.named(name).image);img.imageSize=new Size(size,size);img.tintColor=color(tone);return img;
+  try{
+    const symbol=SFSymbol.named(name);
+    if(!symbol||!symbol.image)throw Error("Symbol unavailable");
+    const img=parent.addImage(symbol.image);img.imageSize=new Size(size,size);img.tintColor=color(tone);return img;
+  }catch(e){
+    const replacements={"circle.fill":"●","arrow.down":"↓","arrow.up":"↑","waveform.path":"≈","bolt.fill":"ϟ"};
+    return txt(parent,replacements[name]||"•",size,"medium",tone);
+  }
 }
 function metric(parent,icon,label,value,unit,tone="white",small=false){
   const col=parent.addStack();col.layoutVertically();col.spacing=3;
@@ -257,12 +281,13 @@ function makeWidget(s){
   const sm=config.widgetFamily==="small";
   const header=w.addStack();header.centerAlignContent();header.spacing=5;
   const title=header.addStack();title.layoutVertically();title.spacing=3;
-  txt(title,DISH_TITLE,sm?12:16,"semibold");
+  const displayTitle=!PARAMETERS.name&&s.model?"STARLINK "+s.model.toUpperCase():DISH_TITLE;
+  txt(title,displayTitle,sm?12:16,"semibold");
   const state=title.addStack();state.centerAlignContent();state.spacing=4;
   glyph(state,"circle.fill",s.tone,7);txt(state,s.status,11,"medium",s.tone);
   if(!sm){
     txt(title,s.demo?"DEMO DATA":s.at?"Updated "+stamp(s.at):s.lastSeen?"Last seen "+stamp(s.lastSeen):"No local connection",10,"regular","muted");
-    txt(title,s.uptime!=null?"Uptime "+duration(s.uptime):s.at?"Local telemetry":s.invalidHost?"Edit widget parameter":"Connect to terminal network",10,"regular","muted");
+    txt(title,s.uptime!=null?"Uptime "+duration(s.uptime)+(!s.model&&s.hardware?" · "+s.hardware.split("_")[0]:""):s.at?(s.hardware?"HW "+s.hardware:"Local telemetry"):s.invalidHost?"Edit widget parameter":"Connect to terminal network",10,"regular","muted");
   }
   header.addSpacer();
   try {
@@ -274,17 +299,20 @@ function makeWidget(s){
     console.log("Product image unavailable: "+e);
   }
   w.addSpacer();
-  const row=w.addStack();row.layoutHorizontally();
-  metric(row,"arrow.down","Download",mbps(s.down),"Mb/s","green",sm);
+  const row=w.addStack();row.layoutHorizontally();if(typeof row.topAlignContent==="function")row.topAlignContent();
+  // Color only when the corresponding telemetry is available. Idle (0 Mb/s) is valid.
+  const trafficTone=n=>s.tone==="green"&&valid(n)!==null?"green":"muted";
+  const powerTone=valid(s.power,0.1,1000)!==null?"gold":"muted";
+  metric(row,"arrow.down","Download",mbps(s.down),"Mb/s",trafficTone(s.down),sm);
   row.addSpacer();
-  metric(row,"arrow.up","Upload",mbps(s.up),"Mb/s","muted",sm);
+  metric(row,"arrow.up","Upload",mbps(s.up),"Mb/s",trafficTone(s.up),sm);
   if(sm){w.addSpacer(8);const second=w.addStack();second.layoutHorizontally();
     metric(second,"waveform.path","Latency",number(s.ping),"ms","muted",true);second.addSpacer();
-    metric(second,"bolt.fill","Power",number(s.power),"W","muted",true);
+    metric(second,"bolt.fill","Power",number(s.power),"W",powerTone,true);
     w.addSpacer(3);txt(w,s.demo?"DEMO":s.at?"Updated "+stamp(s.at):s.lastSeen?"Last seen "+stamp(s.lastSeen):"No local connection",8,"regular","muted");
   }else{
     row.addSpacer();metric(row,"waveform.path","Latency",number(s.ping),"ms","muted");
-    row.addSpacer();metric(row,"bolt.fill","Power",number(s.power),"W","muted");
+    row.addSpacer();metric(row,"bolt.fill","Power",number(s.power),"W",powerTone);
   }
   w.refreshAfterDate=new Date(Date.now()+effectiveRefresh()*60000);
   w.url="scriptable:///run?scriptName="+encodeURIComponent(Script.name())+"&widgetParameter="+encodeURIComponent(WIDGET_PARAMETER);
